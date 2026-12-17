@@ -1,0 +1,37 @@
+{
+  "name": "playwright-coverage-heatmaps",
+  "version": "0.1.0",
+  "description": "Playwright plugin for capturing test automation coverage as visual heatmaps",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./reporter": "./dist/reporter.js",
+    "./fixtures": "./dist/fixtures.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "npm run build && playwright test --config=playwright-test.config.ts",
+    "test:example": "npm run build && node -e \"require('fs').rmSync('examples/basic/node_modules/playwright-coverage-heatmaps',{recursive:true,force:true})\" && npm --prefix examples/basic install --no-audit --no-fund && npm --prefix examples/basic test"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "coverage",
+    "heatmap",
+    "visualization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^20.12.0",
+    "typescript": "^5.4.0"
+  }
+}

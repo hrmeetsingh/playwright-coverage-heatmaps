@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sample Tasks</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #eef2ff;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: #ffffff;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .brand { font-size: 18px; font-weight: 700; color: #4338ca; }
+
+    nav { display: flex; align-items: center; gap: 10px; }
+
+    nav a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      color: #374151;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover { background: #eef2ff; border-color: #c7d2fe; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 24px; }
+
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #6b7280; }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button:hover { background: #4338ca; }
+    button.secondary { background: #e5e7eb; color: #1f2937; }
+    button.secondary:hover { background: #d1d5db; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 10px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+
+    .stat-card h3 { font-size: 26px; margin-bottom: 4px; }
+    .stat-card p { font-size: 13px; opacity: 0.9; }
+
+    .panel {
+      margin-top: 18px;
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    .panel h2 { font-size: 16px; margin-bottom: 12px; }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .chart-label { width: 84px; flex-shrink: 0; }
+
+    .bar {
+      height: 16px;
+      border-radius: 4px;
+      background: #818cf8;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .bar:hover { background: #6366f1; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th { background: #f9fafb; font-size: 12px; color: #6b7280; }
+
+    .row-actions { display: flex; gap: 8px; }
+    .row-actions button { padding: 5px 10px; font-size: 12px; }
+
+    .status { font-size: 13px; color: #065f46; margin-top: 10px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Sample Tasks</div>
+    <nav>
+      <a href="/" id="nav-home">Home</a>
+      <a href="/dashboard.html" id="nav-dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Dashboard</h1>
+    <p class="subtitle">Another page in the sample app, reached by clicking the Dashboard link.</p>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>1,284</h3>
+        <p>Total Tasks</p>
+      </div>
+      <div class="stat-card">
+        <h3>92%</h3>
+        <p>Completion Rate</p>
+      </div>
+      <div class="stat-card">
+        <h3>45m</h3>
+        <p>Avg Focus Time</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Weekly Activity</h2>
+      <div class="chart-row">
+        <span class="chart-label">Mon</span>
+        <button type="button" class="bar" id="bar-mon" style="width: 55%;" aria-label="Monday activity"></button>
+      </div>
+      <div class="chart-row">
+        <span class="chart-label">Tue</span>
+        <button type="button" class="bar" id="bar-tue" style="width: 72%;" aria-label="Tuesday activity"></button>
+      </div>
+      <div class="chart-row">
+        <span class="chart-label">Wed</span>
+        <button type="button" class="bar" id="bar-wed" style="width: 88%;" aria-label="Wednesday activity"></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Recent Tasks</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Owner</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prepare launch notes</td>
+            <td>Ada</td>
+            <td>In progress</td>
+            <td>
+              <div class="row-actions">
+                <button type="button" id="view-task-1" class="secondary">View</button>
+                <button type="button" id="edit-task-1">Edit</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Review weekly metrics</td>
+            <td>Grace</td>
+            <td>Done</td>
+            <td>
+              <div class="row-actions">
+                <button type="button" id="view-task-2" class="secondary">View</button>
+                <button type="button" id="edit-task-2">Edit</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="status" id="dashboard-status" role="status"></div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('view-task-1').addEventListener('click', () => {
+      document.getElementById('dashboard-status').textContent = 'Viewing Prepare launch notes';
+    });
+
+    document.getElementById('edit-task-1').addEventListener('click', () => {
+      document.getElementById('dashboard-status').textContent = 'Editing Prepare launch notes';
+    });
+
+    for (const id of ['bar-mon', 'bar-tue', 'bar-wed']) {
+      document.getElementById(id).addEventListener('click', () => {
+        document.getElementById('dashboard-status').textContent = `Selected ${id.replace('bar-', '')} activity`;
+      });
+    }
+  </script>
+</body>
+</html>

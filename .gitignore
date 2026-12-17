@@ -1,0 +1,10 @@
+node_modules/
+dist/
+heatmap-report/
+.playwright/
+test-results/
+playwright-report/
+.env
+.env.local
+*.log
+.DS_Store

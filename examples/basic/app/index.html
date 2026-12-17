@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Tasks - Heatmap Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #eef2ff;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: #ffffff;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .brand { font-size: 18px; font-weight: 700; color: #4338ca; }
+
+    nav { display: flex; align-items: center; gap: 10px; }
+
+    nav a, .nav-button {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #374151;
+      font-family: inherit;
+    }
+
+    nav a:hover, .nav-button:hover { background: #eef2ff; border-color: #c7d2fe; }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #6b7280; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #6b7280; margin-bottom: 12px; }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button:hover { background: #4338ca; }
+
+    button.secondary { background: #e5e7eb; color: #1f2937; }
+    button.secondary:hover { background: #d1d5db; }
+
+    .status { font-size: 13px; color: #065f46; margin-top: 8px; min-height: 18px; }
+
+    .form-panel {
+      margin-top: 20px;
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    .form-panel h3 { font-size: 16px; margin-bottom: 10px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+
+    textarea { resize: vertical; min-height: 56px; }
+
+    .settings-panel {
+      max-width: 640px;
+      margin-top: 18px;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    .settings-panel p { font-size: 14px; color: #6b7280; margin-bottom: 14px; }
+
+    .settings-actions { display: flex; gap: 10px; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Sample Tasks</div>
+    <nav>
+      <a href="/" id="nav-home">Home</a>
+      <a href="/dashboard.html" id="nav-dashboard">Dashboard</a>
+      <button type="button" id="nav-settings" class="nav-button">Settings (SPA)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home-view">
+      <h1>Welcome to Sample Tasks</h1>
+      <p class="subtitle">A tiny local app for trying out playwright-coverage-heatmaps.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Plan your day</h3>
+          <p>Click the button to mark this feature as explored.</p>
+          <button type="button" id="learn-more">Learn More</button>
+        </div>
+        <div class="card">
+          <h3>Review progress</h3>
+          <p>Interactions are aggregated across visits to this page.</p>
+          <button type="button" id="explore">Explore</button>
+        </div>
+        <div class="card">
+          <h3>Stay focused</h3>
+          <p>Try the form below to capture focus and click events.</p>
+          <button type="button" id="get-started">Get Started</button>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <h3>Quick note</h3>
+        <form id="contact-form">
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Ada Lovelace">
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="ada@example.com">
+            </div>
+          </div>
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Write a short note"></textarea>
+          <button type="submit" id="submit-form">Submit</button>
+          <div class="status" id="form-status" role="status"></div>
+        </form>
+      </div>
+
+      <div class="status" id="activity-status" role="status"></div>
+    </section>
+
+    <section id="settings-view" hidden>
+      <h1>Settings</h1>
+      <div class="settings-panel">
+        <p>This page is rendered by the SPA route <code>/#/settings</code> using <code>history.pushState</code>.</p>
+        <div class="settings-actions">
+          <button type="button" id="toggle-notifications" class="secondary">Enable Notifications</button>
+          <button type="button" id="save-settings">Save Preferences</button>
+        </div>
+        <div class="status" id="settings-status" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const homeView = document.getElementById('home-view');
+    const settingsView = document.getElementById('settings-view');
+
+    function renderRoute() {
+      const isSettings = window.location.hash === '#/settings';
+      homeView.hidden = isSettings;
+      settingsView.hidden = !isSettings;
+      document.title = isSettings
+        ? 'Settings - Sample Tasks'
+        : 'Sample Tasks - Heatmap Demo';
+    }
+
+    document.getElementById('nav-settings').addEventListener('click', () => {
+      history.pushState({}, '', '/#/settings');
+      renderRoute();
+    });
+
+    window.addEventListener('popstate', renderRoute);
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+
+    const buttonMessages = {
+      'learn-more': 'Learn More clicked',
+      'explore': 'Explore clicked',
+      'get-started': 'Get Started clicked',
+    };
+
+    for (const [id, message] of Object.entries(buttonMessages)) {
+      document.getElementById(id).addEventListener('click', () => {
+        document.getElementById('activity-status').textContent = message;
+      });
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim() || 'friend';
+      document.getElementById('form-status').textContent = `Submitted! Thanks, ${name}.`;
+    });
+
+    let notificationsEnabled = false;
+    const toggleButton = document.getElementById('toggle-notifications');
+    toggleButton.addEventListener('click', () => {
+      notificationsEnabled = !notificationsEnabled;
+      toggleButton.textContent = notificationsEnabled
+        ? 'Disable Notifications'
+        : 'Enable Notifications';
+      document.getElementById('settings-status').textContent = notificationsEnabled
+        ? 'Notifications enabled'
+        : 'Notifications disabled';
+    });
+
+    document.getElementById('save-settings').addEventListener('click', () => {
+      document.getElementById('settings-status').textContent = 'Preferences saved';
+    });
+  </script>
+</body>
+</html>

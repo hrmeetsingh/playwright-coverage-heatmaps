@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Heatmap Testing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    a:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .button {
+      padding: 12px 24px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .chart {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .bar {
+      height: 20px;
+      background: #667eea;
+      margin: 10px 0;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .bar:hover {
+      background: #5568d3;
+      transform: scaleX(1.05);
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      background: #f0f0f0;
+      font-weight: 600;
+      color: #333;
+    }
+
+    tr:hover {
+      background: #f9f9f9;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      margin: 0 2px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dashboard</h1>
+
+    <nav class="nav">
+      <a href="/index.html">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/settings.html">Settings</a>
+      <a href="/profile.html">Profile</a>
+    </nav>
+
+    <section class="section">
+      <h2>Key Metrics</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>1,234</h3>
+          <p>Total Users</p>
+        </div>
+        <div class="stat-card">
+          <h3>5,678</h3>
+          <p>Active Sessions</p>
+        </div>
+        <div class="stat-card">
+          <h3>92%</h3>
+          <p>Success Rate</p>
+        </div>
+        <div class="stat-card">
+          <h3>45ms</h3>
+          <p>Avg Response</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Performance Chart</h2>
+      <div class="chart">
+        <div>Monday <div class="bar" style="width: 85%;"></div></div>
+        <div>Tuesday <div class="bar" style="width: 72%;"></div></div>
+        <div>Wednesday <div class="bar" style="width: 91%;"></div></div>
+        <div>Thursday <div class="bar" style="width: 65%;"></div></div>
+        <div>Friday <div class="bar" style="width: 88%;"></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Recent Activity</h2>
+      <table>
+        <tr>
+          <th>User</th>
+          <th>Action</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        <tr>
+          <td>John Doe</td>
+          <td>Login</td>
+          <td>2 min ago</td>
+          <td>✓ Success</td>
+          <td>
+            <button class="button action-btn">View</button>
+            <button class="button action-btn">Edit</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Jane Smith</td>
+          <td>Upload</td>
+          <td>5 min ago</td>
+          <td>✓ Success</td>
+          <td>
+            <button class="button action-btn">View</button>
+            <button class="button action-btn">Edit</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Bob Wilson</td>
+          <td>Settings</td>
+          <td>10 min ago</td>
+          <td>✓ Success</td>
+          <td>
+            <button class="button action-btn">View</button>
+            <button class="button action-btn">Edit</button>
+          </td>
+        </tr>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
