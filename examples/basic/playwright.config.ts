@@ -20,6 +20,7 @@ export default defineConfig({
         includeHoverEvents: false,
         normalizeUrlParams: true,
         elementFilter: [],
+        expectedRoutes: ['/', '/dashboard.html', '/#/settings', '/profile.html'],
       },
     ],
   ],

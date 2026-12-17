@@ -162,10 +162,17 @@ export class PageTracker {
           failed: false,
           failedTests: [],
           screenshotScroll: { x: visit.scrollX || 0, y: visit.scrollY || 0 },
+          viewportWidth: visit.viewportWidth,
+          viewportHeight: visit.viewportHeight,
           __order: order++,
           __firstTimestamp: visit.timestamp,
         };
         pages.set(normalized, page);
+      }
+
+      if (!page.viewportWidth && visit.viewportWidth) {
+        page.viewportWidth = visit.viewportWidth;
+        page.viewportHeight = visit.viewportHeight;
       }
 
       page.screenshots.push(visit.screenshot);
@@ -198,10 +205,17 @@ export class PageTracker {
           failed: false,
           failedTests: [],
           screenshotScroll: { x: 0, y: 0 },
+          viewportWidth: event.interaction.viewportWidth,
+          viewportHeight: event.interaction.viewportHeight,
           __order: order++,
           __firstTimestamp: interactionTime,
         };
         pages.set(normalized, page);
+      }
+
+      if (!page.viewportWidth && event.interaction.viewportWidth) {
+        page.viewportWidth = event.interaction.viewportWidth;
+        page.viewportHeight = event.interaction.viewportHeight;
       }
 
       page.interactions.push(event.interaction);

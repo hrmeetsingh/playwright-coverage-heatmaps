@@ -22,24 +22,46 @@ export class HeatmapGenerator {
     this.config = config;
   }
 
+  private getDimensions(pageData: PageData): { width: number; height: number } {
+    return {
+      width: pageData.viewportWidth || this.config.viewportWidth,
+      height: pageData.viewportHeight || this.config.viewportHeight,
+    };
+  }
+
+  private getMatchingInteractions(pageData: PageData): Interaction[] {
+    const { width, height } = this.getDimensions(pageData);
+    return pageData.interactions.filter((interaction) => {
+      if (interaction.viewportWidth && interaction.viewportWidth !== width) {
+        return false;
+      }
+      if (interaction.viewportHeight && interaction.viewportHeight !== height) {
+        return false;
+      }
+      return true;
+    });
+  }
+
   generate(pageData: PageData): string {
     const base64 = pageData.screenshots[0] || '';
+    const { width, height } = this.getDimensions(pageData);
+    const interactions = this.getMatchingInteractions(pageData);
 
-    if (!pageData.interactions.length) {
-      return this.createSvgWithImage(base64, '');
+    if (!interactions.length) {
+      return this.createSvgWithImage(base64, '', width, height);
     }
 
     const densityGrid = this.computeDensityGrid(
-      pageData.interactions,
-      this.config.viewportWidth,
-      this.config.viewportHeight,
+      interactions,
+      width,
+      height,
       this.config.heatmapRadius,
       pageData.screenshotScroll
     );
 
     const overlay = this.renderDensityOverlay(densityGrid);
 
-    return this.createSvgWithImage(base64, overlay);
+    return this.createSvgWithImage(base64, overlay, width, height);
   }
 
   private computeDensityGrid(
@@ -162,9 +184,14 @@ export class HeatmapGenerator {
     return circles.join('\n');
   }
 
-  private createSvgWithImage(base64: string, overlay: string): string {
-    return `<svg viewBox="0 0 ${this.config.viewportWidth} ${this.config.viewportHeight}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid meet">
-  <image x="0" y="0" width="${this.config.viewportWidth}" height="${this.config.viewportHeight}" xlink:href="data:image/jpeg;base64,${base64}" />
+  private createSvgWithImage(
+    base64: string,
+    overlay: string,
+    width: number,
+    height: number
+  ): string {
+    return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid meet">
+  <image x="0" y="0" width="${width}" height="${height}" xlink:href="data:image/jpeg;base64,${base64}" />
   <g opacity="${this.config.heatmapOpacity}">
     ${overlay}
   </g>
@@ -172,21 +199,23 @@ export class HeatmapGenerator {
   }
 
   generateOverlaySvg(pageData: PageData): string {
-    if (!pageData.interactions.length) {
+    const interactions = this.getMatchingInteractions(pageData);
+    if (!interactions.length) {
       return '';
     }
 
+    const { width, height } = this.getDimensions(pageData);
     const densityGrid = this.computeDensityGrid(
-      pageData.interactions,
-      this.config.viewportWidth,
-      this.config.viewportHeight,
+      interactions,
+      width,
+      height,
       this.config.heatmapRadius,
       pageData.screenshotScroll
     );
 
     const overlay = this.renderDensityOverlay(densityGrid);
 
-    return `<svg viewBox="0 0 ${this.config.viewportWidth} ${this.config.viewportHeight}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
   <g opacity="${this.config.heatmapOpacity}">
     ${overlay}
   </g>

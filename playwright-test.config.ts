@@ -25,6 +25,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'http://localhost:3000',
+    viewport: { width: 1024, height: 768 },
     trace: 'off',
     screenshot: 'off',
   },

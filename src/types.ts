@@ -5,6 +5,12 @@ export interface Interaction {
   timestamp: number;
   elementTag?: string;
   elementSelector?: string;
+  elementId?: string;
+  elementLabel?: string;
+  elementTestId?: string;
+  elementText?: string;
+  viewportWidth?: number;
+  viewportHeight?: number;
   weight?: number;
 }
 
@@ -22,6 +28,8 @@ export interface PageData {
     x: number;
     y: number;
   };
+  viewportWidth?: number;
+  viewportHeight?: number;
 }
 
 export interface InteractionRecord {
@@ -41,6 +49,8 @@ export interface ScreenshotRecord {
   failed?: boolean;
   testName?: string;
   status?: string;
+  viewportWidth?: number;
+  viewportHeight?: number;
 }
 
 export interface VisitRecord {
@@ -53,6 +63,12 @@ export interface VisitRecord {
   failed: boolean;
   testName: string;
   status: string;
+  viewportWidth?: number;
+  viewportHeight?: number;
+  projectName?: string;
+  browserName?: string;
+  retry?: number;
+  workerIndex?: number;
 }
 
 export interface InteractionEventRecord {
@@ -60,6 +76,7 @@ export interface InteractionEventRecord {
   interaction: Interaction;
   failed?: boolean;
   testName?: string;
+  projectName?: string;
 }
 
 export interface SessionRecord {
@@ -67,6 +84,53 @@ export interface SessionRecord {
   status: string;
   failed: boolean;
   workerIndex?: number;
+  projectName?: string;
+  browserName?: string;
+  retry?: number;
   visits: VisitRecord[];
   interactions: InteractionEventRecord[];
+}
+
+export interface ElementInteractionSummary {
+  type: string;
+  label: string;
+  count: number;
+}
+
+export interface RouteSummary {
+  route: string;
+  url: string;
+  normalizedUrl: string;
+  title: string;
+  visitCount: number;
+  clickCount: number;
+  focusCount: number;
+  hoverCount: number;
+  interactionCount: number;
+  failed: boolean;
+  failedTests: string[];
+}
+
+export interface CoverageSummary {
+  pagesVisited: number;
+  totalVisits: number;
+  totalInteractions: number;
+  clickCount: number;
+  focusCount: number;
+  hoverCount: number;
+  failedPages: number;
+  expectedRoutes: number;
+  coveredExpectedRoutes: number;
+  unvisitedRoutes: number;
+}
+
+export interface CoverageExportData {
+  version: 1;
+  generatedAt: string;
+  summary: CoverageSummary;
+  expectedRoutes: string[];
+  unvisitedRoutes: string[];
+  visitedRoutes: RouteSummary[];
+  topElements: ElementInteractionSummary[];
+  pages: PageData[];
 }
