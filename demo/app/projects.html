@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Orbit Demo</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Orbit</div>
+    <nav class="nav">
+      <a class="nav-link" id="nav-home" href="/">Home</a>
+      <a class="nav-link" id="nav-dashboard" href="/dashboard.html">Dashboard</a>
+      <a class="nav-link active" id="nav-projects" href="/projects.html">Projects</a>
+      <a class="nav-link" id="nav-tasks" href="/tasks.html">Tasks</a>
+      <a class="nav-link" id="nav-analytics" href="/analytics.html">Analytics</a>
+      <a class="nav-link" id="nav-workspace" href="/#/workspace">Workspace</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Projects</h1>
+        <p class="subtitle">Filter the portfolio or create a new project. Query strings like <code>?view=active</code> are normalized into this screen.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="filter-all">All</button>
+      <button type="button" class="tab" id="filter-active">Active</button>
+      <button type="button" class="tab" id="filter-completed">Completed</button>
+    </div>
+
+    <div class="panel">
+      <h2>Create project</h2>
+      <form id="new-project-form" class="form-inline">
+        <div class="field">
+          <label for="project-name">Project name</label>
+          <input type="text" id="project-name" placeholder="Mobile onboarding">
+        </div>
+        <div class="field">
+          <label for="project-owner">Owner</label>
+          <input type="text" id="project-owner" placeholder="Ada">
+        </div>
+        <button type="submit" class="btn" id="create-project">Create project</button>
+      </form>
+      <div class="status" id="projects-status" role="status"></div>
+    </div>
+
+    <div class="project-grid" id="project-grid">
+      <div class="project-card" data-status="active">
+        <span class="badge">Active</span>
+        <h3>Atlas redesign</h3>
+        <p>Owner: Ada · 12 tasks</p>
+        <button type="button" class="btn small" id="open-project-1">Open project</button>
+      </div>
+      <div class="project-card" data-status="active">
+        <span class="badge">Active</span>
+        <h3>Checkout revamp</h3>
+        <p>Owner: Grace · 7 tasks</p>
+        <button type="button" class="btn small" id="open-project-2">Open project</button>
+      </div>
+      <div class="project-card" data-status="completed">
+        <span class="badge done">Completed</span>
+        <h3>Brand refresh</h3>
+        <p>Owner: Lin · 18 tasks</p>
+        <button type="button" class="btn small" id="open-project-3">Open project</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const status = document.getElementById('projects-status');
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const filters = {
+      'filter-all': 'all',
+      'filter-active': 'active',
+      'filter-completed': 'completed',
+    };
+
+    function applyFilter(filter) {
+      for (const card of cards) {
+        card.hidden = filter !== 'all' && card.dataset.status !== filter;
+      }
+    }
+
+    for (const [id, filter] of Object.entries(filters)) {
+      document.getElementById(id).addEventListener('click', () => {
+        document.querySelectorAll('.tabs .tab').forEach((tab) => tab.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        applyFilter(filter);
+        status.textContent = `Showing ${filter} projects`;
+      });
+    }
+
+    document.getElementById('new-project-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('project-name').value.trim();
+      const owner = document.getElementById('project-owner').value.trim() || 'Unassigned';
+      if (!name) {
+        status.textContent = 'Enter a project name';
+        return;
+      }
+
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.dataset.status = 'active';
+      card.innerHTML = `
+        <span class="badge">Active</span>
+        <h3>${name.replace(/</g, '&lt;')}</h3>
+        <p>Owner: ${owner.replace(/</g, '&lt;')} · 0 tasks</p>
+        <button type="button" class="btn small">Open project</button>
+      `;
+      document.getElementById('project-grid').prepend(card);
+      cards.unshift(card);
+      document.getElementById('new-project-form').reset();
+      status.textContent = `Created project ${name}`;
+    });
+
+    for (const [index, id] of ['open-project-1', 'open-project-2', 'open-project-3'].entries()) {
+      document.getElementById(id).addEventListener('click', () => {
+        status.textContent = `Opening project ${index + 1}`;
+      });
+    }
+  </script>
+</body>
+</html>

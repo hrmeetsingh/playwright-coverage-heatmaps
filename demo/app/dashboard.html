@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Orbit Demo</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Orbit</div>
+    <nav class="nav">
+      <a class="nav-link" id="nav-home" href="/">Home</a>
+      <a class="nav-link active" id="nav-dashboard" href="/dashboard.html">Dashboard</a>
+      <a class="nav-link" id="nav-projects" href="/projects.html">Projects</a>
+      <a class="nav-link" id="nav-tasks" href="/tasks.html">Tasks</a>
+      <a class="nav-link" id="nav-analytics" href="/analytics.html">Analytics</a>
+      <a class="nav-link" id="nav-workspace" href="/#/workspace">Workspace</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">A quick overview of projects, tasks, and recent team activity.</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="refresh-dashboard">Refresh data</button>
+    </div>
+
+    <div class="stat-grid">
+      <button type="button" class="stat-card" id="stat-projects">
+        <strong>12</strong>
+        <span>Active projects</span>
+      </button>
+      <button type="button" class="stat-card" id="stat-tasks">
+        <strong>8</strong>
+        <span>Tasks due this week</span>
+      </button>
+      <button type="button" class="stat-card" id="stat-velocity">
+        <strong>94%</strong>
+        <span>Team velocity</span>
+      </button>
+      <button type="button" class="stat-card" id="stat-issues">
+        <strong>3</strong>
+        <span>Open issues</span>
+      </button>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2>Weekly progress</h2>
+        <div class="chart-row">
+          <span class="chart-label">Monday</span>
+          <button type="button" class="bar" id="bar-mon" style="width: 48%;" aria-label="Monday progress"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Tuesday</span>
+          <button type="button" class="bar" id="bar-tue" style="width: 64%;" aria-label="Tuesday progress"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Wednesday</span>
+          <button type="button" class="bar" id="bar-wed" style="width: 82%;" aria-label="Wednesday progress"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Thursday</span>
+          <button type="button" class="bar" id="bar-thu" style="width: 58%;" aria-label="Thursday progress"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Friday</span>
+          <button type="button" class="bar" id="bar-fri" style="width: 74%;" aria-label="Friday progress"></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Quick actions</h2>
+        <div class="quick-actions">
+          <button type="button" class="btn small" id="quick-new-task">New task</button>
+          <button type="button" class="btn small btn-secondary" id="quick-invite">Invite teammate</button>
+          <button type="button" class="btn small btn-secondary" id="quick-export">Export summary</button>
+        </div>
+        <ul class="activity-list section-gap">
+          <li>
+            <span>Ada finished onboarding flow</span>
+            <button type="button" class="btn small btn-ghost" id="view-activity-1">View</button>
+          </li>
+          <li>
+            <span>Grace commented on Q4 roadmap</span>
+            <button type="button" class="btn small btn-ghost" id="view-activity-2">View</button>
+          </li>
+          <li>
+            <span>Lin deployed billing hotfix</span>
+            <button type="button" class="btn small btn-ghost" id="view-activity-3">View</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="status" id="dashboard-status" role="status"></div>
+  </main>
+
+  <script>
+    const status = document.getElementById('dashboard-status');
+    const messages = {
+      'refresh-dashboard': 'Dashboard refreshed',
+      'stat-projects': 'Active projects selected',
+      'stat-tasks': 'Tasks due this week selected',
+      'stat-velocity': 'Team velocity selected',
+      'stat-issues': 'Open issues selected',
+      'bar-mon': 'Monday progress selected',
+      'bar-tue': 'Tuesday progress selected',
+      'bar-wed': 'Wednesday progress selected',
+      'bar-thu': 'Thursday progress selected',
+      'bar-fri': 'Friday progress selected',
+      'quick-new-task': 'New task created',
+      'quick-invite': 'Teammate invited',
+      'quick-export': 'Summary exported',
+      'view-activity-1': 'Opened onboarding flow activity',
+      'view-activity-2': 'Opened Q4 roadmap activity',
+      'view-activity-3': 'Opened billing hotfix activity',
+    };
+
+    for (const [id, message] of Object.entries(messages)) {
+      document.getElementById(id).addEventListener('click', () => {
+        status.textContent = message;
+      });
+    }
+  </script>
+</body>
+</html>

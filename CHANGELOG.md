@@ -2,14 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-17
 
 ### Added
 - Standalone sample project in `examples/basic` with its own local app, server, Playwright config, package, and tests importing the public `playwright-coverage-heatmaps` / `playwright-coverage-heatmaps/reporter` entry points. Run it from the root with `npm run test:example`.
+- Multi-screen `demo/` project that installs `playwright-coverage-heatmaps` from npm and covers 7 screens (Home, Dashboard, Projects, Tasks, Analytics, Workspace, Billing) with forms, filters, redirects, back/forward navigation, query-string grouping, and SPA hash routes. Run it with `npm run test:demo`.
 - Publish-ready package metadata: typed exports for `.`, `./reporter`, and `./fixtures`, `LICENSE` (MIT), repository/homepage/bugs links, author, and Node >=18 engine.
 - `prepack` build and `prepublishOnly` test lifecycle scripts so packed/published tarballs always contain a fresh `dist/` and pass tests.
 
 ### Fixed
+- Heatmap report images no longer collapse to the SVG default size; the active heatmap now fills the available report width up to 1440px, with larger timeline thumbnails for easier page identification.
 - Track all navigations (link clicks, redirects, back/forward, form submits, SPA history/hash routes) instead of only wrapping `page.goto()`.
 - Persist interactions through exposed Node bindings so they survive navigation/unload and are attributed to the actual document URL.
 - Propagate reporter config to worker fixtures through `PLAYWRIGHT_HEATMAP_CONFIG`; apply viewport, JPEG quality, element filtering, hover, radius, opacity, and URL normalization consistently.

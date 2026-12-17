@@ -89,6 +89,14 @@ npm install
 npm test
 ```
 
+A larger multi-screen demo lives in [`demo`](https://github.com/hrmeetsingh/playwright-coverage-heatmaps/tree/main/demo). It automates a 7-screen local app (Home, Dashboard, Projects, Tasks, Analytics, plus two SPA hash routes) and installs `playwright-coverage-heatmaps` from the npm registry instead of the local source tree.
+
+```bash
+# from the repository root
+npm run test:demo
+open demo/heatmap-report/index.html
+```
+
 ## Configuration
 
 Pass options to `HeatmapReporter` to customize behavior. Reporter options are propagated to test workers and applied by the `trackedPage` fixture.

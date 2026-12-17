@@ -152,8 +152,8 @@ export class ReportGenerator {
     }
 
     .thumbnail {
-      width: 200px;
-      height: 140px;
+      width: 260px;
+      height: 170px;
       overflow: hidden;
       background: #f9f9f9;
       display: flex;
@@ -279,15 +279,14 @@ export class ReportGenerator {
       flex: 1;
       overflow: auto;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      padding: 16px;
       background: #fafafa;
     }
 
     .heatmap-content {
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      max-width: 1440px;
+      margin: auto;
       background: white;
       border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
@@ -331,8 +330,12 @@ export class ReportGenerator {
       }
 
       .thumbnail {
-        width: 150px;
-        height: 100px;
+        width: 180px;
+        height: 120px;
+      }
+
+      .heatmap-container {
+        padding: 10px;
       }
 
       .heatmap-header {

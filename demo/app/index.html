@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Orbit Demo</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Orbit</div>
+    <nav class="nav">
+      <a class="nav-link" id="nav-home" href="/">Home</a>
+      <a class="nav-link" id="nav-dashboard" href="/dashboard.html">Dashboard</a>
+      <a class="nav-link" id="nav-projects" href="/projects.html">Projects</a>
+      <a class="nav-link" id="nav-tasks" href="/tasks.html">Tasks</a>
+      <a class="nav-link" id="nav-analytics" href="/analytics.html">Analytics</a>
+      <button type="button" class="nav-link" id="open-workspace">Workspace</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home-view">
+      <div class="hero">
+        <span class="eyebrow">Orbit Demo</span>
+        <h1>Plan, track, and ship your work</h1>
+        <p>A multi-screen demo app for showcasing navigation tracking, interaction heatmaps, forms, redirects, and SPA route changes.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn" id="cta-explore">Explore dashboard</button>
+          <button type="button" class="btn btn-secondary" id="cta-tour">Watch product tour</button>
+        </div>
+        <div class="status" id="home-status" role="status"></div>
+      </div>
+
+      <div class="grid-3 section-gap">
+        <div class="card">
+          <h3>Projects</h3>
+          <p>Filter active work and add a new project to the pipeline.</p>
+          <a class="btn small btn-ghost" id="home-link-projects" href="/projects.html">Open projects</a>
+        </div>
+        <div class="card">
+          <h3>Tasks</h3>
+          <p>Move work across a board and switch between board and list views.</p>
+          <a class="btn small btn-ghost" id="home-link-tasks" href="/tasks.html">Open tasks</a>
+        </div>
+        <div class="card">
+          <h3>Analytics</h3>
+          <p>Switch date ranges and explore traffic channels and metrics.</p>
+          <a class="btn small btn-ghost" id="home-link-analytics" href="/analytics.html">Open analytics</a>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <h2>Sign in to your workspace</h2>
+        <form id="signin-form" action="/welcome" method="get">
+          <div class="form-inline">
+            <div class="field">
+              <label for="signin-name">Name</label>
+              <input type="text" id="signin-name" name="name" placeholder="Ada Lovelace">
+            </div>
+            <div class="field">
+              <label for="signin-email">Email</label>
+              <input type="email" id="signin-email" name="email" placeholder="ada@example.com">
+            </div>
+            <button type="submit" class="btn" id="signin-submit">Open dashboard</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="workspace-view" class="workspace-shell" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Workspace</h1>
+          <p class="subtitle">An SPA route rendered with <code>history.pushState</code> at <code>/#/workspace</code>.</p>
+        </div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button type="button" class="tab" id="workspace-tab-general">General</button>
+        <button type="button" class="tab" id="workspace-tab-billing">Billing</button>
+      </div>
+
+      <div class="panel" id="workspace-general-panel">
+        <h2>General settings</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="workspace-name">Workspace name</label>
+            <input type="text" id="workspace-name" value="Orbit Studio">
+          </div>
+          <div class="field">
+            <label for="workspace-domain">Custom domain</label>
+            <input type="text" id="workspace-domain" value="studio.orbit.demo">
+          </div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggle-dark-mode">
+          Enable dark mode preview
+        </label>
+        <div class="quick-actions">
+          <button type="button" class="btn" id="save-workspace">Save workspace</button>
+          <button type="button" class="btn btn-secondary" id="invite-member">Invite member</button>
+        </div>
+        <div class="status" id="workspace-status" role="status"></div>
+      </div>
+
+      <div class="panel" id="workspace-billing-panel" hidden>
+        <h2>Billing</h2>
+        <p class="subtitle">A nested SPA route at <code>/#/workspace/billing</code> tracked as its own screen.</p>
+        <div class="plan-grid">
+          <div class="plan-card" id="plan-starter">
+            <h3>Starter</h3>
+            <p>$0 / month for small side projects.</p>
+            <button type="button" class="btn btn-secondary" id="choose-starter">Choose Starter</button>
+          </div>
+          <div class="plan-card" id="plan-pro">
+            <h3>Pro</h3>
+            <p>$24 / month for growing teams.</p>
+            <button type="button" class="btn" id="choose-pro">Choose Pro</button>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button type="button" class="btn btn-ghost" id="download-invoice">Download latest invoice</button>
+        </div>
+        <div class="status" id="billing-status" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const homeView = document.getElementById('home-view');
+    const workspaceView = document.getElementById('workspace-view');
+    const generalPanel = document.getElementById('workspace-general-panel');
+    const billingPanel = document.getElementById('workspace-billing-panel');
+    const generalTab = document.getElementById('workspace-tab-general');
+    const billingTab = document.getElementById('workspace-tab-billing');
+
+    function renderRoute() {
+      const hash = window.location.hash || '';
+      const inWorkspace = hash.startsWith('#/workspace');
+      const inBilling = hash.startsWith('#/workspace/billing');
+
+      homeView.hidden = inWorkspace;
+      workspaceView.hidden = !inWorkspace;
+      generalPanel.hidden = inBilling;
+      billingPanel.hidden = !inBilling;
+      generalTab.classList.toggle('active', inWorkspace && !inBilling);
+      billingTab.classList.toggle('active', inBilling);
+
+      if (!inWorkspace) {
+        document.title = 'Home - Orbit Demo';
+      } else if (inBilling) {
+        document.title = 'Billing - Orbit Demo';
+      } else {
+        document.title = 'Workspace - Orbit Demo';
+      }
+    }
+
+    function navigateTo(route) {
+      history.pushState({}, '', route);
+      renderRoute();
+    }
+
+    document.getElementById('open-workspace').addEventListener('click', () => {
+      navigateTo('/#/workspace');
+    });
+    generalTab.addEventListener('click', () => navigateTo('/#/workspace'));
+    billingTab.addEventListener('click', () => navigateTo('/#/workspace/billing'));
+    window.addEventListener('popstate', renderRoute);
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+
+    document.getElementById('cta-explore').addEventListener('click', () => {
+      document.getElementById('home-status').textContent = 'Dashboard preview opened';
+    });
+    document.getElementById('cta-tour').addEventListener('click', () => {
+      document.getElementById('home-status').textContent = 'Product tour queued';
+    });
+
+    document.getElementById('save-workspace').addEventListener('click', () => {
+      const name = document.getElementById('workspace-name').value.trim() || 'Workspace';
+      document.getElementById('workspace-status').textContent = `Saved ${name}`;
+    });
+    document.getElementById('invite-member').addEventListener('click', () => {
+      document.getElementById('workspace-status').textContent = 'Invitation sent';
+    });
+
+    document.getElementById('choose-starter').addEventListener('click', () => {
+      document.getElementById('plan-starter').classList.add('selected');
+      document.getElementById('plan-pro').classList.remove('selected');
+      document.getElementById('billing-status').textContent = 'Starter plan selected';
+    });
+    document.getElementById('choose-pro').addEventListener('click', () => {
+      document.getElementById('plan-pro').classList.add('selected');
+      document.getElementById('plan-starter').classList.remove('selected');
+      document.getElementById('billing-status').textContent = 'Pro plan selected';
+    });
+    document.getElementById('download-invoice').addEventListener('click', () => {
+      document.getElementById('billing-status').textContent = 'Invoice download ready';
+    });
+  </script>
+</body>
+</html>

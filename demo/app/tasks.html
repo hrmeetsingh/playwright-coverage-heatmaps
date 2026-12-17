@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks - Orbit Demo</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Orbit</div>
+    <nav class="nav">
+      <a class="nav-link" id="nav-home" href="/">Home</a>
+      <a class="nav-link" id="nav-dashboard" href="/dashboard.html">Dashboard</a>
+      <a class="nav-link" id="nav-projects" href="/projects.html">Projects</a>
+      <a class="nav-link active" id="nav-tasks" href="/tasks.html">Tasks</a>
+      <a class="nav-link" id="nav-analytics" href="/analytics.html">Analytics</a>
+      <a class="nav-link" id="nav-workspace" href="/#/workspace">Workspace</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Tasks</h1>
+        <p class="subtitle">Switch between board and list views, then start, complete, archive, or reopen work.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tasks-tab-board">Board</button>
+      <button type="button" class="tab" id="tasks-tab-list">List</button>
+    </div>
+
+    <div id="tasks-board-view">
+      <div class="task-columns">
+        <div class="task-column">
+          <h3>Backlog</h3>
+          <div class="task-card">
+            <p>Design onboarding flow</p>
+            <div class="task-actions">
+              <button type="button" class="btn small" id="start-task-1">Start</button>
+              <button type="button" class="btn small btn-secondary" id="archive-task-1">Archive</button>
+            </div>
+          </div>
+          <div class="task-card">
+            <p>Draft pricing page copy</p>
+            <div class="task-actions">
+              <button type="button" class="btn small" id="start-task-4">Start</button>
+              <button type="button" class="btn small btn-secondary" id="archive-task-4">Archive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-column">
+          <h3>In progress</h3>
+          <div class="task-card">
+            <p>Build analytics chart</p>
+            <div class="task-actions">
+              <button type="button" class="btn small" id="complete-task-2">Complete</button>
+              <button type="button" class="btn small btn-secondary" id="archive-task-2">Archive</button>
+            </div>
+          </div>
+          <div class="task-card">
+            <p>Polish workspace settings</p>
+            <div class="task-actions">
+              <button type="button" class="btn small" id="complete-task-5">Complete</button>
+              <button type="button" class="btn small btn-secondary" id="archive-task-5">Archive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-column">
+          <h3>Done</h3>
+          <div class="task-card">
+            <p>Publish demo page</p>
+            <div class="task-actions">
+              <button type="button" class="btn small btn-secondary" id="reopen-task-3">Reopen</button>
+            </div>
+          </div>
+          <div class="task-card">
+            <p>Verify sign-in redirect</p>
+            <div class="task-actions">
+              <button type="button" class="btn small btn-secondary" id="reopen-task-6">Reopen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="tasks-list-view" hidden>
+      <h2>All tasks</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Design onboarding flow</td>
+            <td>Backlog</td>
+            <td>Ada</td>
+            <td>
+              <button type="button" class="btn small" id="list-complete-task-1">Complete</button>
+              <button type="button" class="btn small btn-secondary" id="list-archive-task-1">Archive</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Build analytics chart</td>
+            <td>In progress</td>
+            <td>Grace</td>
+            <td>
+              <button type="button" class="btn small" id="list-complete-task-2">Complete</button>
+              <button type="button" class="btn small btn-secondary" id="list-archive-task-2">Archive</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Publish demo page</td>
+            <td>Done</td>
+            <td>Lin</td>
+            <td>
+              <button type="button" class="btn small btn-secondary" id="list-reopen-task-3">Reopen</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="status" id="tasks-status" role="status"></div>
+  </main>
+
+  <script>
+    const status = document.getElementById('tasks-status');
+    const boardView = document.getElementById('tasks-board-view');
+    const listView = document.getElementById('tasks-list-view');
+    const boardTab = document.getElementById('tasks-tab-board');
+    const listTab = document.getElementById('tasks-tab-list');
+
+    boardTab.addEventListener('click', () => {
+      boardView.hidden = false;
+      listView.hidden = true;
+      boardTab.classList.add('active');
+      listTab.classList.remove('active');
+      status.textContent = 'Board view selected';
+    });
+
+    listTab.addEventListener('click', () => {
+      boardView.hidden = true;
+      listView.hidden = false;
+      listTab.classList.add('active');
+      boardTab.classList.remove('active');
+      status.textContent = 'List view selected';
+    });
+
+    const messages = {
+      'start-task-1': 'Started Design onboarding flow',
+      'archive-task-1': 'Archived Design onboarding flow',
+      'start-task-4': 'Started Draft pricing page copy',
+      'archive-task-4': 'Archived Draft pricing page copy',
+      'complete-task-2': 'Completed Build analytics chart',
+      'archive-task-2': 'Archived Build analytics chart',
+      'complete-task-5': 'Completed Polish workspace settings',
+      'archive-task-5': 'Archived Polish workspace settings',
+      'reopen-task-3': 'Reopened Publish demo page',
+      'reopen-task-6': 'Reopened Verify sign-in redirect',
+      'list-complete-task-1': 'Completed Design onboarding flow from list',
+      'list-archive-task-1': 'Archived Design onboarding flow from list',
+      'list-complete-task-2': 'Completed Build analytics chart from list',
+      'list-archive-task-2': 'Archived Build analytics chart from list',
+      'list-reopen-task-3': 'Reopened Publish demo page from list',
+    };
+
+    for (const [id, message] of Object.entries(messages)) {
+      document.getElementById(id).addEventListener('click', () => {
+        status.textContent = message;
+      });
+    }
+  </script>
+</body>
+</html>

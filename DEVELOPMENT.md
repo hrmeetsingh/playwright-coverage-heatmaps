@@ -29,6 +29,13 @@ examples/basic/
 ├── .npmrc                 # install-links=true for local file dependency
 └── package.json           # Standalone example package
 
+demo/
+├── app/                   # 7-screen Orbit demo app + redirect server (port 3200)
+├── tests/coverage-demo.spec.ts # Demo tests covering all screens and flows
+├── playwright.config.ts   # Reporter config, webServer on port 3200
+├── package.json           # Depends on published playwright-coverage-heatmaps
+└── package-lock.json      # Resolved from the npm registry
+
 LICENSE                    # MIT license
 INSTRUCTIONS.md            # Source of truth for requirements and acceptance criteria
 ```
@@ -67,6 +74,16 @@ npm run test:example      # build plugin, refresh local copy in example, run 4 e
 ```
 
 Report output: `examples/basic/heatmap-report/index.html` (3 unique pages: home, dashboard, `/#/settings`). The example uses `.npmrc` with `install-links=true` so the local `file:../..` dependency is packed as a copy and shares the example's `@playwright/test` instance.
+
+### Demo project
+
+`demo` is a standalone multi-screen Playwright project. It depends on the published npm package (`"playwright-coverage-heatmaps": "^0.1.1"`), not a local `file:` or relative `dist/` import.
+
+```bash
+npm run test:demo         # install demo deps from npm and run 7 demo tests
+```
+
+Report output: `demo/heatmap-report/index.html` (7 unique pages: Home, Dashboard, Projects, Tasks, Analytics, Workspace `/#/workspace`, Billing `/#/workspace/billing`).
 
 ## Publishing
 

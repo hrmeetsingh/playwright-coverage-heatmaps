@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Orbit Demo</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Orbit</div>
+    <nav class="nav">
+      <a class="nav-link" id="nav-home" href="/">Home</a>
+      <a class="nav-link" id="nav-dashboard" href="/dashboard.html">Dashboard</a>
+      <a class="nav-link" id="nav-projects" href="/projects.html">Projects</a>
+      <a class="nav-link" id="nav-tasks" href="/tasks.html">Tasks</a>
+      <a class="nav-link active" id="nav-analytics" href="/analytics.html">Analytics</a>
+      <a class="nav-link" id="nav-workspace" href="/#/workspace">Workspace</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Analytics</h1>
+        <p class="subtitle">Switch reporting windows, inspect channels, and export the snapshot.</p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="export-csv">Export CSV</button>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="range-7d">Last 7 days</button>
+      <button type="button" class="tab" id="range-30d">Last 30 days</button>
+      <button type="button" class="tab" id="range-90d">Last 90 days</button>
+    </div>
+
+    <div class="stat-grid">
+      <button type="button" class="stat-card" id="metric-visitors">
+        <strong>24.8k</strong>
+        <span>Unique visitors</span>
+      </button>
+      <button type="button" class="stat-card" id="metric-conversion">
+        <strong>6.4%</strong>
+        <span>Conversion rate</span>
+      </button>
+      <button type="button" class="stat-card" id="metric-session">
+        <strong>3m 12s</strong>
+        <span>Avg session</span>
+      </button>
+      <button type="button" class="stat-card" id="metric-returning">
+        <strong>41%</strong>
+        <span>Returning users</span>
+      </button>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2>Traffic by channel</h2>
+        <div class="chart-row">
+          <span class="chart-label">Organic</span>
+          <button type="button" class="bar" id="channel-organic" style="width: 78%;" aria-label="Organic traffic"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Referral</span>
+          <button type="button" class="bar" id="channel-referral" style="width: 52%;" aria-label="Referral traffic"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Social</span>
+          <button type="button" class="bar" id="channel-social" style="width: 36%;" aria-label="Social traffic"></button>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Email</span>
+          <button type="button" class="bar" id="channel-email" style="width: 64%;" aria-label="Email traffic"></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Top pages</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Views</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>/home</td>
+              <td>9,420</td>
+              <td><button type="button" class="btn small btn-ghost" id="inspect-page-1">Inspect</button></td>
+            </tr>
+            <tr>
+              <td>/pricing</td>
+              <td>6,180</td>
+              <td><button type="button" class="btn small btn-ghost" id="inspect-page-2">Inspect</button></td>
+            </tr>
+            <tr>
+              <td>/dashboard</td>
+              <td>4,730</td>
+              <td><button type="button" class="btn small btn-ghost" id="inspect-page-3">Inspect</button></td>
+            </tr>
+            <tr>
+              <td>/docs</td>
+              <td>3,210</td>
+              <td><button type="button" class="btn small btn-ghost" id="inspect-page-4">Inspect</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="status" id="analytics-status" role="status"></div>
+  </main>
+
+  <script>
+    const status = document.getElementById('analytics-status');
+    const ranges = {
+      'range-7d': 'Last 7 days',
+      'range-30d': 'Last 30 days',
+      'range-90d': 'Last 90 days',
+    };
+
+    for (const [id, label] of Object.entries(ranges)) {
+      document.getElementById(id).addEventListener('click', () => {
+        document.querySelectorAll('.tabs .tab').forEach((tab) => tab.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        status.textContent = `Range set to ${label}`;
+      });
+    }
+
+    const messages = {
+      'export-csv': 'CSV export ready',
+      'metric-visitors': 'Unique visitors selected',
+      'metric-conversion': 'Conversion rate selected',
+      'metric-session': 'Avg session selected',
+      'metric-returning': 'Returning users selected',
+      'channel-organic': 'Organic channel selected',
+      'channel-referral': 'Referral channel selected',
+      'channel-social': 'Social channel selected',
+      'channel-email': 'Email channel selected',
+      'inspect-page-1': 'Inspecting /home',
+      'inspect-page-2': 'Inspecting /pricing',
+      'inspect-page-3': 'Inspecting /dashboard',
+      'inspect-page-4': 'Inspecting /docs',
+    };
+
+    for (const [id, message] of Object.entries(messages)) {
+      document.getElementById(id).addEventListener('click', () => {
+        status.textContent = message;
+      });
+    }
+  </script>
+</body>
+</html>
