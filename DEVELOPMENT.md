@@ -29,6 +29,7 @@ examples/basic/
 ├── .npmrc                 # install-links=true for local file dependency
 └── package.json           # Standalone example package
 
+LICENSE                    # MIT license
 INSTRUCTIONS.md            # Source of truth for requirements and acceptance criteria
 ```
 
@@ -66,6 +67,25 @@ npm run test:example      # build plugin, refresh local copy in example, run 4 e
 ```
 
 Report output: `examples/basic/heatmap-report/index.html` (3 unique pages: home, dashboard, `/#/settings`). The example uses `.npmrc` with `install-links=true` so the local `file:../..` dependency is packed as a copy and shares the example's `@playwright/test` instance.
+
+## Publishing
+
+`package.json` exposes typed entry points (`playwright-coverage-heatmaps`, `playwright-coverage-heatmaps/reporter`, `playwright-coverage-heatmaps/fixtures`) and whitelists package contents with `"files"` (`dist`, `CHANGELOG.md`, `LICENSE`; npm also includes `README.md` and `package.json`).
+
+Lifecycle scripts:
+
+- `prepack` runs `npm run build`, so `npm pack` and `npm publish` always include a fresh `dist/`.
+- `prepublishOnly` runs `npm test`, so publishing is blocked if the suite fails.
+
+Verify the package contents before publishing:
+
+```bash
+npm pack --dry-run
+npm login
+npm publish
+```
+
+The package name `playwright-coverage-heatmaps` was checked against the public registry before these changes and was available. If publishing under a scope, use `npm publish --access public`.
 
 ## Key Components
 

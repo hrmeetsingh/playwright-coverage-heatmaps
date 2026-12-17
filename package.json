@@ -3,19 +3,44 @@
   "version": "0.1.0",
   "description": "Playwright plugin for capturing test automation coverage as visual heatmaps",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js",
-    "./reporter": "./dist/reporter.js",
-    "./fixtures": "./dist/fixtures.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./reporter": {
+      "types": "./dist/reporter.d.ts",
+      "default": "./dist/reporter.js"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures.d.ts",
+      "default": "./dist/fixtures.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "reporter": [
+        "dist/reporter.d.ts"
+      ],
+      "fixtures": [
+        "dist/fixtures.d.ts"
+      ]
+    }
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "test": "npm run build && playwright test --config=playwright-test.config.ts",
-    "test:example": "npm run build && node -e \"require('fs').rmSync('examples/basic/node_modules/playwright-coverage-heatmaps',{recursive:true,force:true})\" && npm --prefix examples/basic install --no-audit --no-fund && npm --prefix examples/basic test"
+    "test:example": "npm run build && node -e \"require('fs').rmSync('examples/basic/node_modules/playwright-coverage-heatmaps',{recursive:true,force:true})\" && npm --prefix examples/basic install --no-audit --no-fund && npm --prefix examples/basic test",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "playwright",
@@ -24,8 +49,19 @@
     "heatmap",
     "visualization"
   ],
-  "author": "",
+  "author": "Harmeet Singh",
   "license": "MIT",
+  "homepage": "https://github.com/hrmeetsingh/playwright-coverage-heatmaps#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrmeetsingh/playwright-coverage-heatmaps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hrmeetsingh/playwright-coverage-heatmaps/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "peerDependencies": {
     "@playwright/test": ">=1.40.0"
   },

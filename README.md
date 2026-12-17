@@ -18,8 +18,10 @@ A Playwright plugin that captures test automation coverage as visual heatmaps. F
 ## Installation
 
 ```bash
-npm install playwright-coverage-heatmaps
+npm install --save-dev playwright-coverage-heatmaps @playwright/test
 ```
+
+Requires Node.js 18+ and `@playwright/test` 1.40+. If browsers are not installed yet, run `npx playwright install`.
 
 ## Quick Start
 
@@ -70,7 +72,7 @@ Open `heatmap-report/index.html` in your browser. The report shows:
 
 ## Sample Project
 
-A runnable standalone example lives in [`examples/basic`](./examples/basic). It uses a small local app on port `3100` and demonstrates reporter config via the package path, `trackedPage` fixture usage, link navigation, query-string grouping, form interactions, and an SPA hash route.
+A runnable standalone example lives in [`examples/basic`](https://github.com/hrmeetsingh/playwright-coverage-heatmaps/tree/main/examples/basic). It uses a small local app on port `3100` and demonstrates reporter config via the package path, `trackedPage` fixture usage, link navigation, query-string grouping, form interactions, and an SPA hash route.
 
 ```bash
 # from the repository root

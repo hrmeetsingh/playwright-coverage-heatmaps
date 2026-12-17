@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - Standalone sample project in `examples/basic` with its own local app, server, Playwright config, package, and tests importing the public `playwright-coverage-heatmaps` / `playwright-coverage-heatmaps/reporter` entry points. Run it from the root with `npm run test:example`.
+- Publish-ready package metadata: typed exports for `.`, `./reporter`, and `./fixtures`, `LICENSE` (MIT), repository/homepage/bugs links, author, and Node >=18 engine.
+- `prepack` build and `prepublishOnly` test lifecycle scripts so packed/published tarballs always contain a fresh `dist/` and pass tests.
 
 ### Fixed
 - Track all navigations (link clicks, redirects, back/forward, form submits, SPA history/hash routes) instead of only wrapping `page.goto()`.
