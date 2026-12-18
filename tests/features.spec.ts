@@ -1057,6 +1057,14 @@ test('forces configured viewport when requested', async ({ page }) => {
   await page.goto('http://localhost:3000/');
   expect(page.viewportSize()).toEqual({ width: 1280, height: 720 });
   await page.click('text=Learn More');
+  const popupPromise = page.waitForEvent('popup');
+  await page.evaluate(() => {
+    window.open('http://localhost:3000/dashboard.html', '_blank');
+  });
+  const popup = await popupPromise;
+  await popup.waitForLoadState('load');
+  await expect.poll(() => popup.viewportSize()).toEqual({ width: 1280, height: 720 });
+  await popup.click('text=Edit');
 });
 `
       );
@@ -1084,9 +1092,13 @@ test('forces configured viewport when requested', async ({ page }) => {
       const forceData = JSON.parse(
         forceEntries.get('coverage-data.json')!.toString()
       );
-      expect(forceData.pages).toHaveLength(1);
-      expect(forceData.pages[0].viewportWidth).toBe(1280);
-      expect(forceData.pages[0].viewportHeight).toBe(720);
+      expect(forceData.pages).toHaveLength(2);
+      expect(
+        forceData.pages.map((page: PageData) => [page.viewportWidth, page.viewportHeight])
+      ).toEqual([
+        [1280, 720],
+        [1280, 720],
+      ]);
       expect(forceData.expectedRoutes).toEqual(['/env-manifest', '/from-config']);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });

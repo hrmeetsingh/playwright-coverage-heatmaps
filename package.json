@@ -41,6 +41,7 @@
   },
   "files": [
     "dist",
+    "images",
     "CHANGELOG.md",
     "LICENSE"
   ],

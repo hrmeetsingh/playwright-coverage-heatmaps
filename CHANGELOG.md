@@ -27,7 +27,9 @@ All notable changes to this project will be documented in this file.
 - Merge CLI explicit `-o/--output` always determines the merged output directory even when output-dir env vars are set.
 
 ### Fixed
+- `forceViewport: true` now also applies the configured viewport to popups and other tracked pages in the same context, not just the primary page.
 - Prevented loss of the last interactions at test teardown by awaiting browser-side binding promises before collecting session data.
+- Bounded pending-binding waits during fixture teardown so a back/forward-cache restore cannot hang test teardown.
 - Fixed popup interaction capture when a popup opens directly at a URL (instrumentation now guards per document and re-installs on navigation commit/load).
 - Failed zip archival no longer deletes the report directory.
 

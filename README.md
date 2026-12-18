@@ -4,6 +4,36 @@ A zero-dependency Playwright plugin that captures test automation coverage as vi
 
 Designed for both new suites and existing frameworks: wrap your existing Playwright base test once with `createTrackedTest(base)` and your tests can keep using the normal `{ page }` fixture.
 
+## Preview
+
+![Playwright Coverage Heatmap Report generated from the demo app](images/heatmap-demo.png)
+
+*Report generated from the [`demo/`](https://github.com/hrmeetsingh/playwright-coverage-heatmaps/tree/main/demo) Orbit app — coverage summary, timeline of visited pages, and an interaction heatmap over the Home page.*
+
+Enabling heatmap reporting in an existing suite takes two small changes:
+
+```typescript
+// playwright.config.ts — add the reporter
+reporter: [
+  ['html'],
+  ['playwright-coverage-heatmaps/reporter', { outputDir: './heatmap-report' }],
+],
+
+// tests/fixtures.ts — wrap your shared base test once
+import { test as base } from '@playwright/test';
+import { createTrackedTest } from 'playwright-coverage-heatmaps/fixtures';
+
+export const test = createTrackedTest(base);
+
+// tests/example.spec.ts — existing tests stay unchanged
+test('my user flow', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#checkout');
+});
+```
+
+Existing tests keep using the standard `{ page }` fixture. See [Quick Start](#quick-start) for the full setup, including custom fixtures and plugin-native projects.
+
 ## Features
 
 - **Easy Existing-Framework Adoption** — Wrap a shared base test once with `createTrackedTest(base)`; existing tests keep `{ page }` and custom fixtures/types are preserved

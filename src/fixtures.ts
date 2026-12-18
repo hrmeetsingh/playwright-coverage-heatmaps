@@ -231,6 +231,28 @@ interface ActiveTracking {
   finish: () => Promise<void>;
 }
 
+async function settleWithin(
+  promise: Promise<unknown>,
+  timeoutMs: number
+): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      promise.then(
+        () => undefined,
+        () => undefined
+      ),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer) {
+      clearTimeout(timer);
+    }
+  }
+}
+
 async function startTracking(
   primaryPage: Page,
   context: BrowserContext,
@@ -382,6 +404,15 @@ async function startTracking(
     };
 
     await page.addInitScript(installBrowserInstrumentation, args).catch(() => {});
+
+    // Popups and pages opened before tracking inherit the context viewport.
+    // When the user asks for a forced viewport, apply it to every tracked page.
+    if (config.forceViewport && page !== primaryPage) {
+      await page
+        .setViewportSize({ width: config.viewportWidth, height: config.viewportHeight })
+        .catch(() => {});
+    }
+
     await page.evaluate(installBrowserInstrumentation, args).catch(() => {});
 
     // If the framework navigated before the auto fixture started, capture the
@@ -479,17 +510,27 @@ async function startTracking(
         Array.from(pageStates.values()).flatMap((state) => state.pendingVisits)
       );
       // Wait for browser-side binding calls (interactions/navigation) to
-      // finish before collecting the session data.
-      await Promise.allSettled(
+      // finish before collecting the session data. A binding promise can stay
+      // pending forever after a back/forward-cache restore, so bound the wait
+      // instead of hanging test teardown.
+      const pendingBindingTimeoutMs = 1000;
+      await Promise.all(
         Array.from(pageStates.values()).map((state) =>
-          state.page
-            .evaluate(async () => {
-              const w = window as any;
-              if (Array.isArray(w.__heatmapPendingBindings)) {
-                await Promise.allSettled(w.__heatmapPendingBindings);
-              }
-            })
-            .catch(() => {})
+          settleWithin(
+            state.page
+              .evaluate(async (timeoutMs: number) => {
+                const w = window as any;
+                if (!Array.isArray(w.__heatmapPendingBindings)) {
+                  return;
+                }
+                await Promise.race([
+                  Promise.allSettled(w.__heatmapPendingBindings),
+                  new Promise<void>((resolve) => setTimeout(resolve, timeoutMs)),
+                ]);
+              }, pendingBindingTimeoutMs)
+              .catch(() => {}),
+            pendingBindingTimeoutMs
+          )
         )
       );
       await new Promise<void>((resolve) => setImmediate(resolve));
